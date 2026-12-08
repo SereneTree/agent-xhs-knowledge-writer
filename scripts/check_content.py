@@ -644,20 +644,22 @@ def _check_v2_critical(data, valid_targets, units, excluded, listed_keys, errors
 
 
 def check_canvas(data, errors):
-    """Require exact portrait 9:15 (width:height), e.g. 1080x1800."""
+    """Every cover unit must be portrait 3:4 (width:height = 3:4, e.g. 1080x1440)."""
     canvas = data.get("canvas")
     if not isinstance(canvas, dict):
-        errors.append("canvas required: {ratio: '9:15', width, height}")
+        errors.append("canvas required: {ratio: '3:4', width, height}; every unit is portrait 3:4")
         return
-    if canvas.get("ratio") != "9:15":
-        errors.append("canvas.ratio must be '9:15' (portrait, width:height=9:15)")
+    if canvas.get("ratio") != "3:4":
+        errors.append("canvas.ratio must be '3:4' (portrait, width:height=3:4)")
     w, h = canvas.get("width"), canvas.get("height")
     if not (isinstance(w, int) and isinstance(h, int) and not isinstance(w, bool)
             and not isinstance(h, bool) and w > 0 and h > 0):
         errors.append("canvas.width/height must be positive integers")
         return
-    if h * 9 != w * 15:
-        errors.append(f"canvas pixels must be exact portrait 9:15 (height*9 = width*15); got {w}x{h}")
+    if h <= w:
+        errors.append("canvas must be portrait (height > width); 3:4 portrait e.g. 1080x1440")
+    elif abs(h - w * 4 / 3) > max(1, w * 0.01):
+        errors.append(f"canvas ratio must be 3:4 (height ≈ width*4/3, ±1%); got {w}x{h}")
 
 
 def check_cover(data):

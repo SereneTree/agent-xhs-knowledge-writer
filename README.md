@@ -12,7 +12,7 @@
 |---|---|
 | 完整教材 | 5000—10000 字；确需超长须 `--over-reason` 说明不可删内容 |
 | 发布正文 | 1500 字，前置追加进同一份飞书云文档，教材模块完整保留在后 |
-| 总结封面 | 1—2 个竖版 9:15 单元（参考 1080×1800），默认 1 张；密度不可读时并列分块为 2 张；0 张或 ≥3 张拒绝。封面分 V1（冻结）/V2（当前默认）两轨，manifest 记 `cover_version` |
+| 总结封面 | 1—2 个竖版 3:4 单元（参考 1080×1440），默认 1 张；密度不可读时并列分块为 2 张；0 张或 ≥3 张拒绝。封面分 V1（冻结）/V2（当前默认）两轨，manifest 记 `cover_version` |
 
 正文不是 100—200 字导语，封面不是吸睛海报：封面承担「一眼看完答题骨架」，正文承担「把面试问题讲清楚」。
 
@@ -25,7 +25,7 @@ B 教材写作与复核（来源核验 / 代码可复现 / 字数与图结构检
    ↓
 C 同文档前置追加 1500 字发布正文（云端回读 snapshot 证据）
    ↓
-D 1—2 张竖版 9:15 手绘总结封面（manifest 结构校验 + 逐页渲染证据）
+D 1—2 张竖版 3:4 手绘总结封面（manifest 结构校验 + 逐页渲染证据）
 ```
 
 本地状态机：`new → outline_shown → textbook_done → post_done → done`。脚本只做本地证据与 hash 防呆，不替代云端内容回读；云端结论以实际回读为准。
@@ -37,7 +37,7 @@ D 1—2 张竖版 9:15 手绘总结封面（manifest 结构校验 + 逐页渲染
 | `SKILL.md` | 技能主规则：目标边界、四阶段流程、质量门与交付约束 |
 | `references/editorial.md` | 写作规范、分层讲解、字数口径、小红书竖屏排版规则、发布稿形态 |
 | `references/news-category.md` | 「AI 新闻与行业解读」类别规则：四段结构、事实三级标注、禁止事项、与技术类流程的边界 |
-| `references/cover-style.md` | 手绘封面硬性规范：手绘感三要素、9:15 尺寸、1—2 单元双页规则、验收清单 |
+| `references/cover-style.md` | 手绘封面硬性规范：手绘感三要素、3:4 尺寸、1—2 单元双页规则、验收清单 |
 | `references/technical-review.md` | 事实 / 代码 / 图结构 / 反例复核要求与云文档回读证据要求 |
 | `references/operations.md` | 命令用法、cover manifest 与 cover-review 最小字段示例 |
 | `references/sample-notes.md` | 历史对标笔记复盘与可信度边界（存档口径，不反向约束现行规则） |
@@ -85,7 +85,7 @@ python "$SKILL/scripts/stage_gate.py" --state "$TOPIC_DIR/workflow.json" migrate
 
 ## 封面规则要点
 
-- **尺寸硬约束**：每个单元竖版 `9:15`（宽:高 = 9:15，参考 1080×1800）；manifest 必填 `canvas: {"ratio": "9:15", "width": 1080, "height": 1800}`，脚本校验 `height > width` 且 `height×9 = width×15（精确）`。
+- **尺寸硬约束**：每个单元竖版 `3:4`（宽:高 = 3:4，参考 1080×1440）；manifest 必填 `canvas: {"ratio": "3:4", "width": 1080, "height": 1440}`，脚本校验 `height > width` 且 `height ≈ width×4/3（±1%）`。
 - **数量规则**：默认 1 单元；提炼层次后仍密度不可读（字号过小、节点重叠、连线交叉、安全区被占）才拆 2 页并列分块；拆分理由与两页分工写入证据文件。双页无独立总览页，共用一份 manifest / diagram_type / 节点清单，`core_points` 逐个标注 `page: 0|1`。
 - **版本路由**：新选题默认 V2（`cover-style-v2.md`，锚点 `assets/cover-anchor-v2.webp`）；用户明确指定才走 V1（`cover-style.md`，旧两张参考资产）。manifest / workflow / cover-review 三处版本一致，未知版本拒绝；V2 每条 cover_files 记录 `version`，V1 可选兼容；历史未标版按 V1 兼容只读，不回写。跨版本重做在独立目录重新 init 另起 revision，不回写旧 release。
 - **可编辑形式**：每个单元 = 可编辑源 + 预览；manifest 用 `covers: [{source, preview}, ...]`（1—2 项），单张兼容 `cover: {source, preview}`。
