@@ -234,7 +234,7 @@ def _selftest():
     def case(name, condition, detail=""):
         (passed if condition else failed).append({"case": name, "detail": detail})
 
-    clean_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440">
+    clean_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800">
 <!-- 面试总结 系列第3期 草稿注释，不可见，不应被检出 -->
 <text x="56" y="150" font-size="120">Agent Memory 怎么设计？</text>
 <text x="56" y="900" font-size="76">短期记忆节点</text>
@@ -242,14 +242,14 @@ def _selftest():
     res = run_check(clean_svg, "svg")
     case("pass_clean_title_only", res["ok"], json.dumps(res, ensure_ascii=False))
 
-    title_with_tag_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440">
+    title_with_tag_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800">
 <text x="56" y="150" font-size="120">面试总结：Agent Memory 怎么设计？</text>
 </svg>"""
     res = run_check(title_with_tag_svg, "svg")
     case("pass_title_self_carries_tag_word", res["ok"],
          json.dumps(res, ensure_ascii=False))
 
-    kicker_column_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440">
+    kicker_column_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800">
 <text x="56" y="40" font-size="34">面试总结</text>
 <text x="56" y="150" font-size="120">Agent Memory 怎么设计？</text>
 </svg>"""
@@ -258,7 +258,7 @@ def _selftest():
          (not res["ok"]) and any("面试总结" in e["text"] for e in res["errors"]),
          json.dumps(res, ensure_ascii=False))
 
-    kicker_series_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440">
+    kicker_series_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800">
 <text x="56" y="40" font-size="34">Agent 记忆 · 系列第 3 期</text>
 <text x="56" y="150" font-size="120">Agent Memory 怎么设计？</text>
 </svg>"""
@@ -267,7 +267,7 @@ def _selftest():
          (not res["ok"]) and any("系列" in e["text"] for e in res["errors"]),
          json.dumps(res, ensure_ascii=False))
 
-    body_term_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440">
+    body_term_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800">
 <text x="56" y="150" font-size="120">Agent Memory 怎么设计？</text>
 <text x="56" y="900" font-size="76">Memory 短期记忆</text>
 </svg>"""
@@ -275,7 +275,7 @@ def _selftest():
     case("no_false_positive_body_memory_term", res["ok"],
          json.dumps(res, ensure_ascii=False))
 
-    hidden_kicker_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440">
+    hidden_kicker_svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1800">
 <text x="56" y="40" font-size="34" display="none">面试总结</text>
 <text x="56" y="150" font-size="120">Agent Memory 怎么设计？</text>
 </svg>"""

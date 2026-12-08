@@ -16,9 +16,9 @@
 - 教材有29个标题却只有27份完整答案：题数检查失败，补齐或据实修订标题，不能宣称全部回答。
 - 教材中“95%准确率的5个Agent必然只剩77%”：须交代串行依赖、全成功标准、独立/条件概率假设，复算并排除泛化。
 - 代码有未定义函数：标明示意或补全并运行；不贴“可运行”标签。
-- 教材复核后自动产出：1—2 个封面单元（默认 1 个；密度不可读时 2 个并列分块；cover manifest 校验通过、canvas 竖版 3:4、双页带 page 标注；V1 core_points 全集覆盖全文核心，V2 落主线结构与关键分支）+ 1500 字完整发布正文，前置追加进同一份云文档，教材模块保留在后。
+- 教材复核后自动产出：1—2 个封面单元（默认 1 个；密度不可读时 2 个并列分块；cover manifest 校验通过、canvas 竖版 9:15、双页带 page 标注；V1 core_points 全集覆盖全文核心，V2 落主线结构与关键分支）+ 1500 字完整发布正文，前置追加进同一份云文档，教材模块保留在后。
 - 发布正文 1499 字或 1501 字：`post` 检查必须失败；写成 100—200 字引导语也必须失败（默认要完整正文，不是导语）。恰好 1500 字通过。
-- 封面单元数量 0 个或 ≥3 个：`cover` 检查必须失败；1 个单元通过；2 个并列分块单元且逐点带合法 page（0/1）、canvas 竖版 3:4 时通过（V1 另须全集覆盖，V2 按主线结构与关键分支落点）。canvas 缺失、声明横版 4:3 或像素不满足 height ≈ width×4/3、双页 core_point 缺 page 或 page 越界：`cover` 检查必须失败。flow 封面缺失败分支（无 decision 且无 coverage_na.failure 理由）、core_points 缺必备类别（按版本：V1 四类全有；V2 缺 problem/judgment 或缺 module/mechanism 任一）、source_sections 有章节无映射无排除理由、region 无 label 或成员节点无效、tradeoff/boundary 无声遗漏、coverage_na 写成字符串导致校验异常：`cover` 检查必须失败。structure/mixed 不要求 decision；mixed 含 control 边的流程区域仍须分支完整。
+- 封面单元数量 0 个或 ≥3 个：`cover` 检查必须失败；1 个单元通过；2 个并列分块单元且逐点带合法 page（0/1）、canvas 竖版 9:15 时通过（V1 另须全集覆盖，V2 按主线结构与关键分支落点）。canvas 缺失、声明横版 4:3 或像素不满足 height×9 = width×15、双页 core_point 缺 page 或 page 越界：`cover` 检查必须失败。flow 封面缺失败分支（无 decision 且无 coverage_na.failure 理由）、core_points 缺必备类别（按版本：V1 四类全有；V2 缺 problem/judgment 或缺 module/mechanism 任一）、source_sections 有章节无映射无排除理由、region 无 label 或成员节点无效、tradeoff/boundary 无声遗漏、coverage_na 写成字符串导致校验异常：`cover` 检查必须失败。structure/mixed 不要求 decision；mixed 含 control 边的流程区域仍须分支完整。
 - 封面语义复核：semantic_review 只有一条"已核对全部"而无逐点走读、或 status=fail、或手机可读性/风格对照无 evidence：finish/cover-edit 必须拒绝。双单元时 node_edge/render/semantic_review/coverage_check/render_mobile 未逐页（页①、页②）分别说明、或两页合起来缺必备类别/core_point、或跨页连线跨页拉到另一页节点：必须拒绝。
 - `covers:[一项]` 单文件历史成品若声称可编辑，cover-review 须说明修改方式；不强制两个不同格式文件。
 
@@ -144,3 +144,5 @@
 ## 最小验收
 
 技能frontmatter及本地引用存在；两张参考图可打开；无 outline 直写教材/无 review 教材 finish 被脚本阻断；教材 5000—10000、发布正文 1500 的字数边界；教材顺序要点逐项换行、发布正文 h1「一、」分节与段内键帽逐项成行的结构检查；封面单元 0 个/≥3 个失败、1 个通过、合规双单元通过、横版 canvas 或双页缺 page 失败；flow 失败分支缺失且无 NA 理由失败（structure/mixed 不要求 decision）；doc-url/source_revision 不符与教材文件变动被脚本拒绝；自动顺序无 approve 可到 done；旧 workflow 迁移保留历史原话后可继续；V2 封面顶部无栏目/系列/期次/主题眉题（文本源预检，非文本成品转渲染人工核对）；发布正文结尾为固定句式「关于<主题词>相关问题，欢迎一起交流～」，无占位符、固定句后无正文或标签；样例图好坏两类检查符合预期；没有无用占位、账户秘密或自动发布脚本；新闻类任务按四段结构产出、事实三级标注与核验时间齐全、不套用技术类流程与固定结尾、无投资建议与无依据预测。
+
+- 新制图片比例回归：技术 V1/V2 封面 `canvas.ratio` 固定 `9:15`；1080×1800 与 1332×2220 通过，旧 3:4、9:16、横版及尺寸差 1 像素都拒绝；新闻配图如有则同为 9:15，不进入技术封面登记。历史成品不追溯。

@@ -1,6 +1,6 @@
 ---
 name: agent-xhs-knowledge-writer
-description: 为 AI Agent 方向校招/实习面试的计算机专业本科生与研究生（含研三/博三/应届硕士，开发岗为主）创作小红书发布稿。覆盖 Agent 架构、LangChain/LangGraph 等开发框架、Tools、Memory、RAG、Reflection 与面试题讲解。默认形态是”1—2 张竖版 3:4 手绘总结封面（默认 1 张；单图密度不可读时并列分块为 2 张）＋1500字完整发布正文（1500非空白可见字符）”，不是图卡合集、不是100—200字引导语。用户给出”大厂面试总结：…””大厂面试问：…”、要求 Agent 知识分享、系列教程或从教材生成小红书时使用。永久默认自动执行：思路对话展示并登记后不停顿→5000—10000字教材及来源/代码/图/渲染/字数复核并以飞书云文档交付回读→1500字压缩正文前置追加进同一份云文档（教材不覆盖）→1—2 张竖版 3:4 手绘封面（每单元可编辑源+预览；封面分 V1/V2 两轨，新选题默认 V2，用户明确指定才走 V1 冻结轨）；各阶段不再逐篇等人确认，但质量不通过必须阻断。文案默认使用捆绑的 doubao-human-signal 去 AI 味，改后复核保真、字数与排版。不用于普通技术问答、直接发布账号动作、求职结果承诺。另设并行内容类别「AI 新闻与行业解读」：按「发生了什么→为什么重要→对谁有什么影响→接下来值得观察什么」四段结构、以行业观察者口吻写作，事实分已证实/媒体报道/分析判断三级并注明核验时间，不做新闻搬运、过度预测与投资建议，不套用技术类教材、封面门、固定结尾与 stage_gate 流程，配图按用户当次需要可选；用户显式指定类别时优先按指定类别路由。
+description: 为 AI Agent 方向校招/实习面试的计算机专业本科生与研究生（含研三/博三/应届硕士，开发岗为主）创作小红书发布稿。覆盖 Agent 架构、LangChain/LangGraph 等开发框架、Tools、Memory、RAG、Reflection 与面试题讲解。默认形态是”1—2 张竖版 9:15 手绘总结封面（默认 1 张；单图密度不可读时并列分块为 2 张）＋1500字完整发布正文（1500非空白可见字符）”，不是图卡合集、不是100—200字引导语。用户给出”大厂面试总结：…””大厂面试问：…”、要求 Agent 知识分享、系列教程或从教材生成小红书时使用。永久默认自动执行：思路对话展示并登记后不停顿→5000—10000字教材及来源/代码/图/渲染/字数复核并以飞书云文档交付回读→1500字压缩正文前置追加进同一份云文档（教材不覆盖）→1—2 张竖版 9:15 手绘封面（每单元可编辑源+预览；封面分 V1/V2 两轨，新选题默认 V2，用户明确指定才走 V1 冻结轨）；各阶段不再逐篇等人确认，但质量不通过必须阻断。文案默认使用捆绑的 doubao-human-signal 去 AI 味，改后复核保真、字数与排版。不用于普通技术问答、直接发布账号动作、求职结果承诺。另设并行内容类别「AI 新闻与行业解读」：按「发生了什么→为什么重要→对谁有什么影响→接下来值得观察什么」四段结构、以行业观察者口吻写作，事实分已证实/媒体报道/分析判断三级并注明核验时间，不做新闻搬运、过度预测与投资建议，不套用技术类教材、封面门、固定结尾与 stage_gate 流程，配图按用户当次需要可选；用户显式指定类别时优先按指定类别路由。
 ---
 
 # Agent 知识分享·小红书发布稿专家
@@ -112,7 +112,7 @@ description: 为 AI Agent 方向校招/实习面试的计算机专业本科生�
 - **硬约束（rev60 样文沉淀）**：正文与图面不出现"我归纳的""我判断的""这是我归纳的"等作者元说明；不出现"备考教学案例，非真实大厂题库"等多余免责声明；必要适用条件与准确来源必须保留，但不用作者姿态撑专业。**结尾固定句（硬规则）**：发布正文最后一句严格写作「关于XXX相关问题，欢迎一起交流～」，XXX 替换为当篇面试题对应的简洁主题关键词（如「关于 Agent 安全相关问题，欢迎一起交流～」「关于 Agent 记忆相关问题，欢迎一起交流～」），定稿后不得遗留 XXX 占位符；不写压轴金句、不叠加多个 CTA、不硬塞咨询入口。
 - 标签固定 8—10 个：求职场景占 60%（#校招 #秋招 #面试经验 #大厂实习 #求职辅导 #程序员），技术标签占 40%（#agent #LangChain #AI面试 等按选题选）。标签单列在固定结尾句之前（交付回复或文档末尾），不进正文段落；固定结尾句之后不得再加任何正文、标签或其他内容。
 
-## 阶段 D：1—2 张手绘总结封面（竖版 3:4）
+## 阶段 D：1—2 张手绘总结封面（竖版 9:15）
 
 ### 版本路由
 
@@ -123,8 +123,8 @@ description: 为 AI Agent 方向校招/实习面试的计算机专业本科生�
 ### 两轨共享约束
 
 - **单元数量**：默认 1 张；提炼层次后仍密度不可读（字号低于可读下限、节点重叠、连线交叉、安全区被占）才拆 2 张并列分块；0 张或 ≥3 张一律拒绝；双页无独立总览页，编号 ①/②。
-- **尺寸硬约束**：每个封面单元竖版 3:4（宽:高 = 3:4，参考 1080×1440；更高分辨率按同比例放大，字体/线宽/边距同步放大），不允许横版 4:3 或其他比例；manifest 的 `canvas` 字段如实声明并由脚本校验。
-- **manifest 结构**：`title` + `diagram_type`（flow/structure/mixed）+ `legend` + 必填 `canvas: {ratio: "3:4", width, height}` + `source_revision` + `cover_version` + `covers: [{source, preview}, ...]`（1—2 项；单张兼容旧写法 `cover: {source, preview}`）+ `nodes`/`edges`（structure/mixed 可加 `regions`）+ `core_points` + `source_sections`。每个 core_point 带 `category`（problem/judgment/module/mechanism/tradeoff/failure/boundary）、`source: {doc, section}`、`summary`、`maps_to`（有效 node/region id）；双页另带 `page`（0/1）。`source_revision` 必须等于 `textbook.txt` 的 sha256。
+- **尺寸硬约束**：本技能新交付的所有配图（含技术封面、正文/教材配图、新闻配图）均用竖版 9:15（宽:高，推荐 1080×1800；精确满足 高×9 = 宽×15），不默认用 3:4、9:16 或横版。旧作品不自动改动；如需适配旧图，重新排版或补足留白，不拉伸内容、不裁掉文字。技术封面的每个单元按此比例导出，`canvas` 如实声明并由脚本校验；实际源和预览像素须与声明一致。
+- **manifest 结构**：`title` + `diagram_type`（flow/structure/mixed）+ `legend` + 必填 `canvas: {ratio: "9:15", width, height}` + `source_revision` + `cover_version` + `covers: [{source, preview}, ...]`（1—2 项；单张兼容旧写法 `cover: {source, preview}`）+ `nodes`/`edges`（structure/mixed 可加 `regions`）+ `core_points` + `source_sections`。每个 core_point 带 `category`（problem/judgment/module/mechanism/tradeoff/failure/boundary）、`source: {doc, section}`、`summary`、`maps_to`（有效 node/region id）；双页另带 `page`（0/1）。`source_revision` 必须等于 `textbook.txt` 的 sha256。
 - **diagram_type**：流程类 flow；概念框架类 structure（分组区域，不硬造 start/terminal/decision）；混合用 mixed。整份 manifest 共用一个 diagram_type 与一套节点/边清单，不允许拆成两份 manifest 分别登记。
 - **cover-review 六项证据**（node_edge/render/semantic_review/coverage_check/render_mobile/style_check）均为 `{status: pass, evidence: 逐项说明}` 对象，不是裸 "pass"；双页时 render/node_edge/semantic_review/coverage_check/render_mobile 须逐单元（页①、页②）分别说明，fail 或无 evidence 拒绝。拆分理由、两页分工与各自承载的 core_point 写进证据与 `review.md`。
 - **交付可修改形式**：每个封面单元 = 可编辑源 + 预览（共 1—2 个单元），不硬锁 SVG/PNG/PPTX；`cover_files` 为与 `covers` 同序的列表，每项 `{source: {path, sha256, version}, preview: {path, sha256, version}}`。**V2** 每条目 `version` 必填且为 `v2`；**V1** `version` 可选兼容。
@@ -151,7 +151,7 @@ description: 为 AI Agent 方向校招/实习面试的计算机专业本科生�
 使用 `scripts/stage_gate.py` 记录与检查阶段。它是本地流程防呆，不是鉴权系统，也不能核实真人授权或云端内容。
 
 - 状态机：`new → outline_shown → textbook_done → post_done → done`。无逐篇人工确认闸门；质量门由 tb-review.json 结构化证据、字数/图结构脚本、doc-snapshot.json 回读证据、cover-review.json 封面证据承担。
-- 脚本可阻断：思路未登记直接写教材、教材无结构化证据或 URL、证据错 sha/范围 fail、未登记 post 直接 finish（阻断 A→D 直跳）、snapshot 版号空/模块反序/body_file 内容与本地不符、finish 缺教材或文件变动/URL 不一致/正文越界/封面结构或 source_revision 不符、封面单元数量不在 1—2、canvas 缺失或非竖版 3:4、双页 core_point 缺 page 或 page 越界、cover-review 未绑定当前 manifest 与各单元源/预览文件 hash、cover_version 未知值或 manifest/workflow/review 三处版本不一致、V2 cover_files 条目缺/错 `version`、V2 关键项缺映射或被 NA 排除、V2 捆绑字体缺失/许可缺失/哈希不符或 `font_pair` 登记未知家族、V2 cmap 缺字或回退链含系统/generic 面孔被 `check_v2_fonts.py` 拒绝、V2 文本源大标题上方检出栏目/系列/期次/主题眉题被 `check_v2_eyebrow.py` 拒绝、cover-edit 未显式选版或跨版本套用 stale 证据，一律拒绝。
+- 脚本可阻断：思路未登记直接写教材、教材无结构化证据或 URL、证据错 sha/范围 fail、未登记 post 直接 finish（阻断 A→D 直跳）、snapshot 版号空/模块反序/body_file 内容与本地不符、finish 缺教材或文件变动/URL 不一致/正文越界/封面结构或 source_revision 不符、封面单元数量不在 1—2、canvas 缺失或非竖版 9:15、双页 core_point 缺 page 或 page 越界、cover-review 未绑定当前 manifest 与各单元源/预览文件 hash、cover_version 未知值或 manifest/workflow/review 三处版本不一致、V2 cover_files 条目缺/错 `version`、V2 关键项缺映射或被 NA 排除、V2 捆绑字体缺失/许可缺失/哈希不符或 `font_pair` 登记未知家族、V2 cmap 缺字或回退链含系统/generic 面孔被 `check_v2_fonts.py` 拒绝、V2 文本源大标题上方检出栏目/系列/期次/主题眉题被 `check_v2_eyebrow.py` 拒绝、cover-edit 未显式选版或跨版本套用 stale 证据，一律拒绝。
 - 恢复会话先读状态和最新文件，不依赖“好像登记过”。
 - 旧版（schema 1）workflow 先 `migrate`：历史 approvals 原话、history、实际文件全部保留；旧“已批准”不视为质量通过。
 
